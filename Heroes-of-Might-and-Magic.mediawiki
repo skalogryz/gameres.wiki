@@ -1,0 +1,10 @@
+
+==Heroes of Might and Magic I/II==
+* aggreader - a reader and extractor of the main resources file
+ aggreader x HEROES2.AGG
+unpacks the entire content of .AGG file and saves it the with their respective file names
+ aggreader x HEAROES.AGG XXXX.YYY
+extracts only specified file
+* icnreader - a reader of ICN (sprite) files. 
+ icnreader bmp XXXX.ICN
+Converts a specified .ICN file into 32-bit BITMAP file
