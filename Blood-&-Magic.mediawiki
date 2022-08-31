@@ -104,6 +104,7 @@ The file header structure is a mandatory structure that precedes each file. It's
 |-
 |
 |28 bytes 
+|
 |}
 ==Extra data==
 The extra data varies in size and depends on the file type.
@@ -162,20 +163,24 @@ Extra data for the sprite is a an array of a fixed size frame information struct
 |the sprite center y-coordinate
 |-
 |width
-|2 (@6)
+|2 (@8)
 |the width of the sprite
 |-
 |height
-|2 (@8)
+|2 (@10)
 |the height of the sprite
 |-
 |?flags
-|2 (@10)
+|2 (@12)
 |
 |-
 |time 
-|4 (@12)
+|4 (@14)
 |the time stamp on when the frame should appear
+|-
+|
+|18 bytes 
+|
 |}
 
 The body of the image is simply a stream of bytes indicating pixel-indexes scanlines. One should be able to read the scanlines based on each frame width and height. (Each pixel is defined by one byte referring a palette)
