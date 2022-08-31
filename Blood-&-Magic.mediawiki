@@ -98,7 +98,42 @@ The file header structure is a mandatory structure that precedes each file. It's
 |2 (@18)
 |it's always 0xFEFE
 |}
-==Files==
+==Files Types==
+The following file types can be encountered.
+{|
+|Type id
+|File type
+|-
+|1
+|Sprites/Images
+|-
+|3
+|HMP files
+|-
+|4
+|Sound (.wav) files
+|-
+|5
+|Palette files (768 byte blobs)
+|-
+|7 
+|Font files
+|-
+|8
+|Text container files
+|-
+|12
+|.bnk files
+|-
+|18
+|some description files
+|-
+|19
+|some descript (map?) files
+|}
+Type 18 and 19 can be found in CINES file. CINES also contains a number of sounds files.
+
+All other file types can only be seen in MAIN file.
 ===Sprites===
 Image files are provides as sprites. The critical image information is stored in '''extra header''' of the file
-====Extra Header===
+===Extra Header===
