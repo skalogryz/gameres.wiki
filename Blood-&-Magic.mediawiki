@@ -67,37 +67,38 @@ The file header structure is a mandatory structure that precedes each file. It's
 |file size
 |-
 |size2
-|4 (@6)
+|4 (@10)
 |file size. Usually different file sizes are given in archives. To know the packed file size and the real file size. However, the game doesn't seem to be using the packing, thus both sizes are the same
 |-
 |type
-|1 (@10)
+|1 (@14)
 |the file type. Matches the values at .MAP
 |-
 |?flag2
-|1 (@11)
+|1 (@15)
 |''unknown''
 |-
 |?flag3
-|2 (@12)
+|2 (@16)
 |''unknown''
 |-
 |extra data size
-|2 (@14)
+|2 (@18)
 |The additional information size. Only certain file types use it. For others it's zero
 |-
 |?flag4
-|4 (@16)
+|4 (@20)
 |
 |-
 |?flag5
-|2 (@18)
+|2 (@24)
 |
 |-
 |?ending flag6
-|2 (@18)
+|2 (@26)
 |it's always 0xFEFE
 |}
+28 bytes total
 ==Files Types==
 The following file types can be encountered.
 {|
