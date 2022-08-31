@@ -1,0 +1,64 @@
+Blood & Magic an RTS game in DnD universe. Kind of a nice attempt of win over Warcraft 2 (the other popular fantasy RTS of the time)
+
+==Storage Files (STF/MAP)==
+The resources of the game are stored in STF file.  (STF - STorage File?). (The game has two files MAIN.STF and CINES.STF)
+The files are stored as is, to compression seems to be applied. 
+STF files are accompanied by .MAP files (MAIN.MAP and CINES.MAP).
+
+MAP files are critical for reading STF files because they provide are the the listing of the files in STF. (without having MAP, reading STF is next to impossible).
+
+===MAP===
+Map file is an array of the fixed-size file information structure (110 bytes):
+{|
+|field
+|size (@offset)
+|description
+|-
+|type
+|1 (@0)
+|The byte value indicating the type of the file
+|-
+|?id
+|4 (@1)
+|The id of the file?!
+|-
+|?flag1
+|1 (@5)
+|always 1
+|-
+|?flag2
+|1 (@6)
+|always 0
+|-
+|offset
+|4 (@7)
+|The offset of the file (starting with the file header) in STF file. 
+|-
+|zeroes
+|99 (@11)
+|always zeroes
+|}
+
+Note: 
+* the files doesn't seem to be sorted in any particular manner. In order to demine a particular file size, one should read the entire list of files, sort it by offsets and then determine the file size based on the offset of the next file. (Ideally - minus the header and/or extra data size)
+===STF===
+* Each file starts with a mandatory header information. The offset of the header is stored in MAP file.
+* The header information is followed with extra data. (The format of the data depends on the file type). The extra data is also optional and most of the files don't have
+* The actual body of the file.
+
+One could assume that "extra header" and "actual body" should be treated as the file itself.
+====File Header====
+The file header structure is a mandatory structure that precedes each file. It's fixed in size.
+{|
+|field
+|size (@offset)
+|description
+|-
+|
+|
+|
+|}
+==Files==
+===Sprites===
+Image files are provides as sprites. The critical image information is stored in '''extra header''' of the file
+====Extra Header===

@@ -1,1 +1,0 @@
-Blood & Magic an RTS game in DnD universe. Kind of a nice attempt of win over Warcraft 2 (the other popular fantasy RTS of the time)
