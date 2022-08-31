@@ -144,5 +144,40 @@ Type 18 and 19 can be found in CINES file. CINES also contains a number of sound
 
 All other file types can only be seen in MAIN file.
 ===Sprites===
-Image files are provides as sprites. The critical image information is stored in '''extra header''' of the file
-===Extra Header===
+Image files are provides as sprites. 
+The critical image information is stored in '''extra data''' of the file.
+
+Extra data for the sprite is a an array of a fixed size frame information structure. At least one element is ALWAYS present. (one frame is used for static images)
+{|
+|field
+|size (@offset)
+|description
+|-
+|x-center
+|4 (@0)
+|the sprite center x-coordinate. Why 4? the image size is only 2 bytes limited
+|-
+|y-center
+|4 (@4)
+|the sprite center y-coordinate
+|-
+|width
+|2 (@6)
+|the width of the sprite
+|-
+|height
+|2 (@8)
+|the height of the sprite
+|-
+|?flags
+|2 (@10)
+|
+|-
+|time 
+|4 (@12)
+|the time stamp on when the frame should appear
+|}
+
+The body of the image is simply a stream of bytes indicating pixel-indexes scanlines. One should be able to read the scanlines based on each frame width and height. (Each pixel is defined by one byte referring a palette)
+
+Note that no matter what palette is used pixel index '''0xFE'' is used to indicate a transparent pixel
