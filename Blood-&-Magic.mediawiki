@@ -42,7 +42,7 @@ Map file is an array of the fixed-size file information structure (110 bytes):
 Note: 
 * the files doesn't seem to be sorted in any particular manner. In order to demine a particular file size, one should read the entire list of files, sort it by offsets and then determine the file size based on the offset of the next file. (Ideally - minus the header and/or extra data size)
 ===STF===
-* Each file starts with a mandatory header information. The offset of the header is stored in MAP file.
+* Each file starts with [[#File Header|a mandatory header]] information. The offset of the header is stored in MAP file.
 * The header information is followed with extra data. (The format of the data depends on the file type). The extra data is also optional and most of the files don't have
 * The actual body of the file.
 
