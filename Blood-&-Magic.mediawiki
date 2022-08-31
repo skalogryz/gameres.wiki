@@ -104,8 +104,9 @@ The file header structure is a mandatory structure that precedes each file. It's
 |-
 |
 |28 bytes 
-|
-}
+|}
+===Extra data===
+The extra data varies in size and depends on the file type.
 ==Files Types==
 The following file types can be encountered.
 {|
