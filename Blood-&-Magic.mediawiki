@@ -54,9 +54,49 @@ The file header structure is a mandatory structure that precedes each file. It's
 |size (@offset)
 |description
 |-
+|id
+|4 (@0)
+|ID of the file. Matches the Id found at .MAP file
+|-
+|?flag1
+|2 (@4)
+|''unknown''
+|-
+|size1
+|4 (@6)
+|file size
+|-
+|size2
+|4 (@6)
+|file size. Usually different file sizes are given in archives. To know the packed file size and the real file size. However, the game doesn't seem to be using the packing, thus both sizes are the same
+|-
+|type
+|1 (@10)
+|the file type. Matches the values at .MAP
+|-
+|?flag2
+|1 (@11)
+|''unknown''
+|-
+|?flag3
+|2 (@12)
+|''unknown''
+|-
+|extra data size
+|2 (@14)
+|The additional information size. Only certain file types use it. For others it's zero
+|-
+|?flag4
+|4 (@16)
 |
+|-
+|?flag5
+|2 (@18)
 |
-|
+|-
+|?ending flag6
+|2 (@18)
+|it's always 0xFEFE
 |}
 ==Files==
 ===Sprites===
