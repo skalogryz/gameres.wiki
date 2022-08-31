@@ -180,4 +180,4 @@ Extra data for the sprite is a an array of a fixed size frame information struct
 
 The body of the image is simply a stream of bytes indicating pixel-indexes scanlines. One should be able to read the scanlines based on each frame width and height. (Each pixel is defined by one byte referring a palette)
 
-Note that no matter what palette is used pixel index '''0xFE'' is used to indicate a transparent pixel
+Note that no matter what palette is used pixel index '''0xFE''' is used to indicate a transparent pixel
