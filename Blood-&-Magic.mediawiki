@@ -37,7 +37,11 @@ Map file is an array of the fixed-size file information structure (110 bytes):
 |zeroes
 |99 (@11)
 |always zeroes
-|}
+|-
+|
+|110 bytes total
+|
+}
 
 Note: 
 * the files doesn't seem to be sorted in any particular manner. In order to demine a particular file size, one should read the entire list of files, sort it by offsets and then determine the file size based on the offset of the next file. (Ideally - minus the header and/or extra data size)
@@ -97,8 +101,11 @@ The file header structure is a mandatory structure that precedes each file. It's
 |?ending flag6
 |2 (@26)
 |it's always 0xFEFE
-|}
-28 bytes total
+|-
+|
+|28 bytes 
+|
+}
 ==Files Types==
 The following file types can be encountered.
 {|
