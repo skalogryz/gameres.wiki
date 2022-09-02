@@ -188,7 +188,44 @@ The body of the image is simply a stream of bytes indicating pixel-indexes scanl
 * pixels '''0xC0'''..'''0xC7''' are player color specific
 * each individual frame might have its own size not matching others for a single sprite
 * no compression of any kind (i.e. RLE) is used
-===Fonts==
+==Fonts==
 The critical image information is stored in '''extra data''' of the file.
 
 The fonts are given in scanlines of byte values. 
+{|
+|field
+|size (@offset)
+|description
+|-
+|flag1?
+|2 (@0)
+|
+|-
+|height
+|2 (@2)
+|Font height. The number of pixel rows used by every character of the font.
+|-
+|flag2?
+|2 (@4)
+|
+|-
+|flag3?
+|2 (@6)
+|
+|-
+|flag4?
+|2 (@8)
+|
+|-
+|min char
+|2 (@10)
+|the first character that's defined by the font
+|-
+|max char
+|2 (@10)
+|the last character that's defined by the font
+|-
+|flag5?
+|2 (@8)
+|
+|}
