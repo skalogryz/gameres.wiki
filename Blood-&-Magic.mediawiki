@@ -145,7 +145,6 @@ Type 18 and 19 can be found in CINES file. CINES also contains a number of sound
 
 All other file types can only be seen in MAIN file.
 ==Sprites==
-Image files are provides as sprites. 
 The critical image information is stored in '''extra data''' of the file.
 
 Extra data for the sprite is a an array of a fixed size frame information structure. At least one element is ALWAYS present. (one frame is used for static images)
@@ -189,3 +188,7 @@ The body of the image is simply a stream of bytes indicating pixel-indexes scanl
 * pixels '''0xC0'''..'''0xC7''' are player color specific
 * each individual frame might have its own size not matching others for a single sprite
 * no compression of any kind (i.e. RLE) is used
+===Fonts==
+The critical image information is stored in '''extra data''' of the file.
+
+The fonts are given in scanlines of byte values. 
