@@ -270,7 +270,7 @@ Some palette files are identical (and thus it's unclear on why the file has to b
 
 On the most palettes the first 240 colors are identical.  
 
-===Player Palettes===
+===Player Colors===
 There are 8 shades of the player colors used (given in rgb hex)
 {|
 |color index
