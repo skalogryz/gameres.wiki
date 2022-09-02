@@ -317,3 +317,12 @@ There are 8 shades of the player colors used (given in rgb hex)
 |
 |
 |}
+These colors could be found in many palettes of the game. (the palettes not used for the "battle field" would be have those colors are 000000).
+
+The Red player colors start at the index 240 (C0). The blue player colors start at (C8)
+
+This helps to have the pixels quickly prepared.
+
+When filling the VGA color buffer with the spire pixels, simply shift any pixel within C0..C7 range by (the multiply of) 8 bytes when rendering.
+
+Thus C0 index would shift to C8 for Blue player 
