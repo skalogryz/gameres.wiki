@@ -259,7 +259,9 @@ The header is followed by the array of per-character information.
 |6 bytes
 |
 |}
-=Palette=
+==Palette==
+The palette file is a simple color table of 256 of RGB (3 bytes) colors. Thus the file size of the palette is always 768 bytes.
+
 There are 43 palettes available in the game.
 
 Palettes are often use to implement any sort of animation and fade effects in VGA times.
@@ -268,7 +270,7 @@ Some palette files are identical (and thus it's unclear on why the file has to b
 
 On the most palettes the first 240 colors are identical.  
 
-==Player Palettes==
+===Player Palettes===
 There are 8 shades of the player colors used (given in rgb hex)
 {|
 |color index
