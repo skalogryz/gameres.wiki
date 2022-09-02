@@ -225,11 +225,11 @@ The font information starts with the the following header
 |the first character that's defined by the font
 |-
 |max char
-|2 (@10)
+|2 (@12)
 |the last character that's defined by the font
 |-
 |flag5?
-|2 (@8)
+|2 (@14)
 |
 |-
 |
