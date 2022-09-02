@@ -260,6 +260,14 @@ The header is followed by the array of per-character information.
 |
 |}
 =Palette=
+There are 43 palettes available in the game.
+
+Palettes are often use to implement any sort of animation and fade effects in VGA times.
+
+Some palette files are identical (and thus it's unclear on why the file has to be duplicated).
+
+On the most palettes the first 240 colors are identical.  
+
 ==Player Palettes==
 There are 8 shades of the player colors used (given in rgb hex)
 {|
