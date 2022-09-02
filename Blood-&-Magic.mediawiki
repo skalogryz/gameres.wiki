@@ -189,9 +189,12 @@ The body of the image is simply a stream of bytes indicating pixel-indexes scanl
 * each individual frame might have its own size not matching others for a single sprite
 * no compression of any kind (i.e. RLE) is used
 ==Fonts==
+Fonts are expected The fonts are given in scanlines of byte values. 
+Fonts are variable width, with every character having it's own width.
+
 The critical image information is stored in '''extra data''' of the file.
 
-The fonts are given in scanlines of byte values. 
+The font information starts with the the following header
 {|
 |field
 |size (@offset)
@@ -227,5 +230,27 @@ The fonts are given in scanlines of byte values.
 |-
 |flag5?
 |2 (@8)
+|
+|-
+|
+|16 bytes
+|
+|}
+The header is followed by the array of per-character information.
+{|
+|field
+|size (@offset)
+|description
+|-
+|Width
+|2 (@0)
+|The number of columns for the character.
+|-
+|offset
+|4 (@2)
+|The offset in the data file where scan line starts
+|-
+|
+|6 bytes
 |
 |}
