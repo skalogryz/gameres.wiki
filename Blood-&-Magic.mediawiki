@@ -192,6 +192,11 @@ The body of the image is simply a stream of bytes indicating pixel-indexes scanl
 Fonts are expected The fonts are given in scanlines of byte values. 
 Fonts are variable width, with every character having it's own width.
 
+Pixel values are:
+* 0 - (empty) transparent character
+* 1 - the base color
+* 2..5 - shades
+
 The critical image information is stored in '''extra data''' of the file.
 
 The font information starts with the the following header
