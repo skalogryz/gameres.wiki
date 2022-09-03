@@ -411,3 +411,35 @@ It's immediately followed by "logic count" number of entries with the following 
 |52 bytes
 |
 |}
+
+The image map tiles starts with the absolute offset from the start the file 0x1A4C.
+Which matches (Header size) + 128 of the logic headers.
+However, the header indicates that the actual number of logic tile can be different.
+
+Some files has the space between the logic tile and the first image tile filled with some data. Others have it zero.
+Yet, it does seems like a trash information (no password?! or security critical info) based on the "fixed size of the possible map entries).
+
+The tile image entry is used to render the terrain and are implemented as the following strucutre:
+{|
+|field
+|size (@offset)
+|description
+|-
+|id?
+|4 (@0)
+|id of some sort
+|-
+|zeroes?
+|9 (@4)
+|never used set of flags, always zeroes
+|-
+|pixels
+|760 (@13)
+|the actual pixel values for the terrain. Similar to sprites 0xC0 and 0xC1 are used for the player colors
+
+The size of the terrain image is fixed to 20x38 pixels.
+|-
+|
+|773 bytes
+|
+|}
