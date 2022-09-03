@@ -136,7 +136,7 @@ The following file types can be encountered.
 |.bnk files
 |-
 |18
-|some description files
+|Map (image) tiles 
 |-
 |19
 |some descript (map?) files
@@ -336,3 +336,5 @@ This helps to have the pixels quickly prepared.
 When filling the VGA color buffer with the spire pixels, simply shift any pixel within C0..C7 range by (the multiply of) 8 bytes when rendering.
 
 Thus C0 index would shift to C8 for Blue player 
+==Map Tiles==
+The file is used for a map description both map elements logical information and map tiles. 
