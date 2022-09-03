@@ -339,6 +339,7 @@ Thus C0 index would shift to C8 for Blue player
 ==Map Tiles==
 The file is used for a map description both map elements logical information and map tiles. 
 
+The tile file begins with the header:
 {|
 |field
 |size (@offset)
@@ -362,5 +363,51 @@ The file is used for a map description both map elements logical information and
 |-
 |
 |76 bytes
+|
+|}
+It's immediately followed by "logic count" number of entries with the following structure:
+{|
+|field
+|size (@offset)
+|description
+|-
+|name
+|20 (@0)
+|the null-terminated ansi character logic tile name
+|-
+|move cost
+|4 (@20)
+|if, 6 cannot be passed by the non-flying units
+|-
+|flag1
+|4 (@24)
+|
+|-
+|flag2
+|4 (@28)
+|?
+|-
+|defense bonus
+|4 (@32)
+|can be negative. then it's defense penalty
+|-
+|health cost
+|4 (@36)
+|the amount of the damage the non-flying unit takes when enters (and stands?) in the tile
+|-
+|flag6
+|4 (@40)
+|?
+|-
+|flag7
+|4 (@44)
+|?
+|-
+|iconId
+|4 (@48)
+|Id of the icon (from MAIN file) to be shown when the terrain is selected by the user
+|-
+|
+|52 bytes
 |
 |}
