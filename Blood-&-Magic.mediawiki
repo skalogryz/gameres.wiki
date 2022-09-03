@@ -338,3 +338,29 @@ When filling the VGA color buffer with the spire pixels, simply shift any pixel 
 Thus C0 index would shift to C8 for Blue player 
 ==Map Tiles==
 The file is used for a map description both map elements logical information and map tiles. 
+
+{|
+|field
+|size (@offset)
+|description
+|-
+|zero
+|4 (@0)
+|always zero. unknown use
+|-
+|images tiles count
+|4 (@4)
+|the number of image tiles
+|-
+|logic count
+|4 (@8)
+|the number of image tiles
+|-
+|zeroes
+|64 (@12)
+|zeroes again
+|-
+|
+|76 bytes
+|
+|}
