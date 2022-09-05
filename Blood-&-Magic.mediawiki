@@ -676,7 +676,7 @@ The description is broken up into different instructions.
 
 Each line of text starts with # character. If the # is immediately followed by a space, then it means the new line is related to the previously started instruction. Some instructions don't have any sub-lines, whiles others do.
 
- #UNITLIB
+====#UNITLIB====
 The instruction starts the list of units available in the mission with their parameters. Each unit is described as a sub line
  #UNITLIB
  # unused 0 W 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -695,8 +695,11 @@ The unit parameters are space separated and are given in the following order
 |-
 |Move Type
 |W - walk
+
 F - fly (fly over anything)
+
 L - levitate (cannot fly over high building)
+
 S - swim (moves only in water)
 |-
 |Health Points
@@ -739,7 +742,7 @@ S - swim (moves only in water)
 |
 |}
 
- #UNITS
+====#UNITS====
 
 the section describes the initial units on the mission map
  #UNITS
@@ -748,35 +751,40 @@ the section describes the initial units on the mission map
  # ZOMBIE 2 DEFAULT 1
  # ZOMBIE 2 DEFAULT 1
 
- #WIN
+====#RANDUNITS====
+randomly placed units
+ #RANDUNITS
+ # BRIGAND 3 DEFAULT 1
+ # PEASANT 0 DEFAULT 4
+
+====#WIN====
 
  The instruction describes the conditions for wining of either side 
  #WIN SIDE1 STRUCT CRYPT SIDE2 0
  #WIN SIDE2 STRUCT KEEP SIDE1 0
- #SOUND 
+====#SOUND====
 
  #SOUND 7242 18 19
 
- #ANIM
-
+====#ANIM====
+Mission animations for the instruction and successful completion
  #ANIM 299 18 18 3 1200 SIDE0
  #ANIM 298 18 19 3 1200 SIDE0
 
- #MUSIC 
-
+====#MUSIC====
 Which music to play
  #MUSIC 7010
- #AI
+====#AI====
 
  #AI 45 25 25 25 25 25
 Some AI parameters. It appears that the the order is matching the type of units constructions
- #AIARG 
+====#AIARG====
 Some extra parameter for a AI
  #AIARG 1 10
  #AIARG 2 10
  #AIARG 3 10
 
- #AIUNITPREFS
+====#AIUNITPREFS====
 The preference of the unit use by the AI. The sum of the specified amount should be equal to 100
 
 For example:
@@ -790,16 +798,16 @@ For example:
  #AIUNITPREFS ZOMBIE 60
 The AI is likely to produce zombies. Only once in awhile would build a Gargoyle and Ghouls are to be built rarely.
 
- #PALCYCLE
+====#PALCYCLE====
 Palette cycling (for the visual effect of flowing water, lava, etc..)
  #PALCYCLE REV 235 239 4
 
- #SWAPSERIES
+====#SWAPSERIES====
 unknown
  #SWAPSERIES 517 576 580 377 584 588 592
  #SWAPSERIES 513 596 100 600 604 608 612
 
- #ITEMS
+====#ITEMS====
 The section describes the presence of items on the map
  #0 N BERSERKER BREW
  #0 N BOAR BURGER
@@ -808,7 +816,7 @@ The section describes the presence of items on the map
  #0 N DOWRY CHEST
  #0 N DRIFT DISC
 
- #PLACEITEM 
+====#PLACEITEM====
 Item placement on the map
  #PLACEITEM VIRTUE_VEIL 1 ANY
  #PLACEITEM MASON_MIX 7 ANY
