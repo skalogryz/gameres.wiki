@@ -665,9 +665,9 @@ It's unclear if the relation is given in some file or just hard-coded in the in 
 |0x24B8
 |
 |-
-|0x24D6
-|0x24CC
-|
+|9430
+|9420
+|The tutorial missions
 |}
 ===Mission Script===
 The mission description is given in the textual and starts at the begging of each mission.
