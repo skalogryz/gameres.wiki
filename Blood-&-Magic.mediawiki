@@ -797,7 +797,9 @@ For example:
  #AIUNITPREFS WYRM 0
  #AIUNITPREFS ZOMBIE 60
 The AI is likely to produce zombies. Only once in awhile would build a Gargoyle and Ghouls are to be built rarely.
-
+====#RESEARCHED====
+Identifies which units have already been researched by the beginning of this mission
+ #RESEARCHED GHOUL
 ====#PALCYCLE====
 Palette cycling (for the visual effect of flowing water, lava, etc..)
  #PALCYCLE REV 235 239 4
