@@ -669,3 +669,148 @@ It's unclear if the relation is given in some file or just hard-coded in the in 
 |0x24CC
 |
 |}
+===Mission Script===
+The mission description is given in the textual and starts at the begging of each mission.
+
+The description is broken up into different instructions. 
+
+Each line of text starts with # character. If the # is immediately followed by a space, then it means the new line is related to the previously started instruction. Some instructions don't have any sub-lines, whiles others do.
+
+ #UNITLIB
+The instruction starts the list of units available in the mission with their parameters. Each unit is described as a sub line
+ #UNITLIB
+ # unused 0 W 0 0 0 0 0 0 0 0 0 0 0 0 0
+ # BASAL_GOLEM 3 W 20 3 2 1 500 2550 1 0 10 10 0 10 0
+ # BANSHEE 1 L 30 2 2 1 550 2552 3 10 0 0 0 25 0
+ # BRIGAND 4 W 25 0 2 1 650 2556 0 0 0 0 0 15 0
+ # CLERIC 3 W 25 2 1 1 700 2558 1 5 25 25 0 25 0
+ # DRUID 3 W 25 4 2 1 800 2564 0 0 20 20 0 15 0
+The unit parameters are space separated and are given in the following order
+{|
+|Name
+|
+|-
+|Move Speed
+|
+|-
+|Move Type
+|W - walk
+F - fly (fly over anything)
+L - levitate (cannot fly over high building)
+S - swim (moves only in water)
+|-
+|Health Points
+|
+|-
+|Attack
+|
+|-
+|Defense
+|
+|-
+|Range (of Attack)
+|
+|-
+|?Build Time
+|
+|-
+|?Icon
+|
+|-
+|?
+|
+|-
+|?
+|
+|-
+|?
+|
+|-
+|?
+|
+|-
+|Experience Cost
+|The cost of experience to research the unit.
+|-
+|?
+|
+|-
+|?
+|
+|}
+
+ #UNITS
+
+the section describes the initial units on the mission map
+ #UNITS
+ # BASAL_GOLEM 1 DEFAULT 2
+ # BASAL_GOLEM 2 DEFAULT 2
+ # ZOMBIE 2 DEFAULT 1
+ # ZOMBIE 2 DEFAULT 1
+
+ #WIN
+
+ The instruction describes the conditions for wining of either side 
+ #WIN SIDE1 STRUCT CRYPT SIDE2 0
+ #WIN SIDE2 STRUCT KEEP SIDE1 0
+ #SOUND 
+
+ #SOUND 7242 18 19
+
+ #ANIM
+
+ #ANIM 299 18 18 3 1200 SIDE0
+ #ANIM 298 18 19 3 1200 SIDE0
+
+ #MUSIC 
+
+Which music to play
+ #MUSIC 7010
+ #AI
+
+ #AI 45 25 25 25 25 25
+Some AI parameters. It appears that the the order is matching the type of units constructions
+ #AIARG 
+Some extra parameter for a AI
+ #AIARG 1 10
+ #AIARG 2 10
+ #AIARG 3 10
+
+ #AIUNITPREFS
+The preference of the unit use by the AI. The sum of the specified amount should be equal to 100
+
+For example:
+ #AIUNITPREFS CLERIC 0
+ #AIUNITPREFS DRUID 0
+ #AIUNITPREFS ENCHANTER 0
+ #AIUNITPREFS FURY 0
+ #AIUNITPREFS GARGOYLE 30
+ #AIUNITPREFS GHOUL 10
+ #AIUNITPREFS WYRM 0
+ #AIUNITPREFS ZOMBIE 60
+The AI is likely to produce zombies. Only once in awhile would build a Gargoyle and Ghouls are to be built rarely.
+
+ #PALCYCLE
+Palette cycling (for the visual effect of flowing water, lava, etc..)
+ #PALCYCLE REV 235 239 4
+
+ #SWAPSERIES
+unknown
+ #SWAPSERIES 517 576 580 377 584 588 592
+ #SWAPSERIES 513 596 100 600 604 608 612
+
+ #ITEMS
+The section describes the presence of items on the map
+ #0 N BERSERKER BREW
+ #0 N BOAR BURGER
+ #1 N BOG BOOTS
+ #0 N DAEMON'S BANE
+ #0 N DOWRY CHEST
+ #0 N DRIFT DISC
+
+ #PLACEITEM 
+Item placement on the map
+ #PLACEITEM VIRTUE_VEIL 1 ANY
+ #PLACEITEM MASON_MIX 7 ANY
+ #PLACEITEM STORM_BRACERS 1 ANY
+ #PLACEITEM MIGHT_MANTLE 1 ANY
