@@ -444,3 +444,8 @@ The size of the terrain image is fixed to 20x38 pixels.
 |
 |}
 =Mission Files=
+The mission files contain the mission brief descriptions, AI settings and the map of the mission itself.
+
+Mission map is always 32 x 40 in size.
+
+There's no direction linking between mission map and maps tiles.
