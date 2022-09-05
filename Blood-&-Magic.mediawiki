@@ -717,8 +717,8 @@ S - swim (moves only in water)
 |?Build Time
 |
 |-
-|?Icon
-|
+|Icon
+|This is the ID of the file for the create icon (located at MAIN.STF file)
 |-
 |?
 |
