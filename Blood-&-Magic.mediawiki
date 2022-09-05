@@ -667,7 +667,7 @@ It's unclear if the relation is given in some file or just hard-coded in the in 
 |-
 |9430
 |9420
-|The tutorial missions
+|The tutorial mission
 |}
 ===Mission Script===
 The mission description is given in the textual and starts at the begging of each mission.
