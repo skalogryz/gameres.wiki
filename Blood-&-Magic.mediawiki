@@ -473,3 +473,47 @@ But the data is given in the textual format
 Then we skip more bytes up to 0x2928 and then we can read the array of map tiles.
 
 Each tile is exactly 2 bytes size and is referring to the index of the corresponding map image tile
+
+===Mission to Map Tiles Relation===
+It's unclear if the relation is given in some file or just hard-coded in the in the executable.
+{|
+|Mission File ID
+|Map Tile ID
+|The mission
+|-
+|0x2396
+|0x238C
+|Story 1 - Blue Player 1
+|-
+|0x2398
+|0x238C
+|Network map (Keep)
+|-
+|0x239B
+|0x238C
+|
+|-
+|0x23AA
+|0x23A0
+|
+|-
+|0x23AC
+|0x23A0
+|
+|-
+|0x23AF
+|0x23A0
+|
+|-
+|0x23BE
+|0x23B4
+|
+|-
+|0x23C0
+|0x23B4
+|
+|-
+|0x23C3
+|0x23B4
+|
+|}
