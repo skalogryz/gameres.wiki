@@ -139,7 +139,7 @@ The following file types can be encountered.
 |Map (image) tiles 
 |-
 |19
-|some descript (map?) files
+|Mission files
 |}
 Type 18 and 19 can be found in CINES file. CINES also contains a number of sounds files.
 
@@ -478,7 +478,7 @@ Each tile is exactly 2 bytes size and is referring to the index of the correspon
 It's unclear if the relation is given in some file or just hard-coded in the in the executable.
 {|
 |Mission File ID
-|Map Tile ID
+|Map Tile File ID
 |The mission
 |-
 |0x2396
