@@ -1,0 +1,69 @@
+=Panzer General 1=
+==SHP (Shape) file==
+Shape files contains images and animations.
+===Run Length Encoding===
+The input stream is encoded with the following pattern: code byte Which is followed by the number of depending of the meaning of the code.
+
+Codes are:
+* 00 - end of the line (the reminder of the pixels are considered to be transparent)
+* 01 - (repeat transparency) skip the bytes. 
+: the following byte after the code byte is the number of pixels than needs to be skipped
+* 02 ?
+* -N - (repeat color) the code with the most significant bit set (the negative number). 
+: the next byte is the index of the color that needs to be repeat abs(N) times (the number with the most significant number removed)
+* odd - copy the next colors positive the numbers
+: then next (odd >> 1) bytes must be copied to the output as is.
+
+Here's the encoding stream of an in game icon:
+ 0000000080: 05 27 53 00 09 AB 27 27 53 00 0B 56 AB 2A 27 53
+ 0000000090: 00 01 01 0B C2 AF 2A 27 53 00 01 02 0B C3 B1 3C
+ 00000000A0: 27 53 00 01 03 0B C4 B1 3C 27 1E 00 01 04 0B 5F
+ 00000000B0: 46 3C 27 27 00 01 05 0B C6 46 3C 27 27 01 01 05
+ 00000000C0: 27 3F 00 01 06 0D C6 46 3C 27 28 B1 00 01 07 0B
+ 00000000D0: 59 46 27 46 C4 00 01 08 0B 38 46 B1 27 54 00 01
+ 00000000E0: 07 0F 38 46 B1 46 B1 27 54 00 01 07 03 B1 01 02
+ 00000000F0: 0B 3D 46 B1 27 54 00 01 0B 09 3D 46 B1 27 00 01
+ 0000000100: 0D 05 46 B1 00 01 0D 05 B1 3F 00 
+
+This is the same stream "broken up" with "end of line" command (00).
+ cp       el
+ 05 27 53 00 
+ cp             el
+ 09 AB 27 27 53 00  
+ cp                el
+ 0B 56 AB 2A 27 53 00 
+ sk N                    el
+ 01 01 0B C2 AF 2A 27 53 00
+ sk N                    el
+ 01 02 0B C3 B1 3C 27 53 00 
+ sk N                    el
+ 01 03 0B C4 B1 3C 27 1E 00 
+ sk N                    el
+ 01 04 0B 5F 46 3C 27 27 00 
+ sk N  cp                ck N           el
+ 01 05 0B C6 46 3C 27 27 01 01 05 27 3F 00
+  ... and so on ... 
+ 01 06 0D C6 46 3C 27 28 B1 00 
+ 01 07 0B 59 46 27 46 C4 00 
+ 01 08 0B 38 46 B1 27 54 00 
+ 01 07 0F 38 46 B1 46 B1 27 54 00 
+ 01 07 03 B1 01 02 0B 3D 46 B1 27 54 00 
+ 01 0B 09 3D 46 B1 27 00 
+ 01 0D 05 46 B1 00 
+ 01 0D 05 B1 3F 00 
+Result:
+27 53 .. .. .. .. .. .. .. .. .. .. .. .. ..
+AB 27 27 53 .. .. .. .. .. .. .. .. .. .. ..
+.. C2 AF 2A 27 53 .. .. .. .. .. .. .. .. ..
+.. .. C3 B1 3C 27 53 .. .. .. .. .. .. .. ..
+.. .. .. C4 B1 3C 27 1E .. .. .. .. .. .. ..
+.. .. .. .. 5F 46 3C 27 27 .. .. .. .. .. ..
+.. .. .. .. .. C6 46 3C 27 27 .. 05 27 3F ..
+.. .. .. .. .. .. C6 46 3C 27 28 B1 .. .. ..
+.. .. .. .. .. .. .. 59 46 27 46 C4 .. .. ..
+.. .. .. .. .. .. .. .. 38 46 B1 27 54 .. ..
+.. .. .. .. .. .. .. 38 46 B1 46 B1 27 54 ..
+.. .. .. .. .. .. .. B1 .. .. 3D 46 B1 27 54
+.. .. .. .. .. .. .. .. .. .. .. 3D 46 B1 27
+.. .. .. .. .. .. .. .. .. .. .. .. .. 46 B1
+.. .. .. .. .. .. .. .. .. .. .. .. .. B1 3F
