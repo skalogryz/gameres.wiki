@@ -8,7 +8,8 @@ Codes are:
 * 00 - end of the line (the reminder of the pixels are considered to be transparent)
 * 01 - (repeat transparency) skip the bytes. 
 : the following byte after the code byte is the number of pixels than needs to be skipped
-* 02 ?
+* 02 - (copy the specified amount of pixels)
+:the next byte is the number of colors that needs to be copied+1
 * -N - (repeat color) the code with the most significant bit set (the negative number). 
 : the next byte is the index of the color that needs to be repeat abs(N) times (the number with the most significant number removed)
 * odd - copy the next colors positive the numbers
