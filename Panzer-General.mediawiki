@@ -8,8 +8,6 @@ Codes are:
 * 00 - end of the line (the reminder of the pixels are considered to be transparent)
 * 01 - (repeat transparency) skip the bytes. 
 : the following byte after the code byte is the number of pixels than needs to be skipped
-* 02 - (copy the specified amount of pixels)
-:the next byte is the number of colors that needs to be copied+1
 * -N - (repeat color) the code with the most significant bit set (the negative number). 
 : the next byte is the index of the color that needs to be repeat abs(N) times (the number with the most significant number removed)
 * odd - copy the next colors positive the numbers
@@ -18,6 +16,8 @@ Codes are:
 ::  0x0d - means copy next (13 >> 1) 6 bytes
 ::  0x05 - means copy next (5 >> 1) 2 bytes
 ::  0x03 - means copy next (3 >> 1) 1 byte
+* even - (copy the specified amount of pixels) ???????
+:the next byte is the number of colors that needs to be copied+1
 
 Here's the encoding stream of an in game icon:
  0000000080: 05 27 53 00 09 AB 27 27 53 00 0B 56 AB 2A 27 53
