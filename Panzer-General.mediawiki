@@ -1,6 +1,6 @@
 =Panzer General 1=
 ==SHP (Shape) file==
-Shape files contains images and animations.
+Shape files contains images.
 ===Run Length Encoding===
 The input stream is encoded with the following pattern: code byte Which is followed by the number of depending of the meaning of the code.
 
