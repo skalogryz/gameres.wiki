@@ -39,4 +39,5 @@ Example:
  3,14,42,Depot3,20
 There are 4 depos and 5 units available.
 The first two units (Bison and Hadrian) that share the same X coordinate (20) go to the first depo on the list (12,4)
-The next unit (with X coordinate) 21 goes to the next next depo (6,7) 
+The next unit (with X coordinate) 21 goes to the next next depo (6,7)  and so on. 
+It's allowed for the number of depos to be higher than the number of "unique X-coordinate" of the stored units
