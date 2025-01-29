@@ -1,0 +1,26 @@
+==PC-DOS 1995==
+
+===bigunit.bin===
+The file contains the "list of commands" that describe the placement of the units on the fields.
+
+Each list starts with a unit description. For each entry 1 byte is used.
+ x, y, type of unit, side
+The unit description ends with the byte 0x07
+
+Example:
+07 08 12 00 07 03 0A 12 00 07
+
+Unit at 
+  x = 7, y = 8, type = 18 (bison tank), side =0  (1st player).
+Then a separator 0x07 and the next unit
+  x = 3, y = 10, type = 18 (bison tank), side = 0 (1st player
+
+The unit stored at depos have the side 32 (0x20) assigned to them.
+Here's an example:
+ 10,2,18,Charlie,1
+ 13,5,19,Killroy,32
+ 13,5,11,Hadrian,32
+ SideAllow 1
+ 15,5,41,Depot2,21
+Killroy (heavy infantry) and Hadrian (artillrey) are stored in a Depot
+
