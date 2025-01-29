@@ -20,7 +20,7 @@ The size of each record is a fixed size.
  4: bigmapOfs - the offset to '''bigmap.bin''' file where the map tiles can be read
  4: bigunitoffset - the offset to '''bigunit.bin''' file where the list of unit can be read
 
- ====MapSize===-
+====MapSize====
 In order to get the actual map size (in number of tiles), the following formula should be used
 * width = 17 + wcode * 15
 * height = 12 + hcode * 10
@@ -30,7 +30,23 @@ For example:
 
 The maximum known wcode and hcode are 3.
 
-
+====Code====
+in order to get the "visual" name the following adjustment needs be applied to each respective byte in the code:
+ -0x48
+ +0x21
+ -0x58
+ -0x3E
+ +0x16
+ -0x5C
+For example, the code of the first map is encoded as following:
+ 9A 24 AE 8D 36 B0
+After applying the adjustment the codes are as this:
+ 9A - 48 = 52 = R
+ 24 + 21 = 45 = E 
+ AE - 58 = 56 = V
+ 8D - 3E = 4F = O
+ 36 + 16 = 4C = L
+ B0 - 5C = 54 = T
 
 ===bigunit.bin===
 The file contains the "list of commands" that describe the placement of the units on the fields.
