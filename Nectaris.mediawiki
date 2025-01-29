@@ -1,5 +1,5 @@
 ==PC-DOS 1995==
-===biginfo.bin====
+===biginfo.bin===
 The file contains the list of records each describing a map. 
 The size of each record is a fixed size.
  1: map number  -based number of the mapped. (if zero, then the record should be skipped as unused)
