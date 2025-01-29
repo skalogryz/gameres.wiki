@@ -1,4 +1,36 @@
 ==PC-DOS 1995==
+===biginfo.bin====
+The file contains the list of records each describing a map. 
+The size of each record is a fixed size.
+ 1: map number  -based number of the mapped. (if zero, then the record should be skipped as unused)
+ 1: three - always 3
+ 1: wcode - the width code of the map
+ 1: hcode - the height code of the map
+ 1: zero - unknown always zero
+ 1: someflag - unknown purpose flag
+ 18: somedata - some set of data usually 0xFF  and 0x00
+ 4: flags1 - unknown flags
+ 4: flags2 - unknown flags
+ 6: code - the encoded "name" of the map
+ 1: player 1 hqx - the x-coordinate of player 1 hq
+ 1: player 1 hqy - the y-coordinate of player 1 hq
+ 1: player 2 hqx - the x-coordinate of player 2 hq
+ 1: player 2 hqy - the y-coordinate of player 2 hq
+ 14: more stuff - likely the corrdinates for the player 3 and 4 ... and something else
+ 4: bigmapOfs - the offset to '''bigmap.bin''' file where the map tiles can be read
+ 4: bigunitoffset - the offset to '''bigunit.bin''' file where the list of unit can be read
+
+ ====MapSize===-
+In order to get the actual map size (in number of tiles), the following formula should be used
+* width = 17 + wcode * 15
+* height = 12 + hcode * 10
+For example: 
+* a map with wcode = 0 and hcode = 0 is 17x12 map.
+* a map with wcode = 2 and hcode = 1 is 32x22
+
+The maximum known wcode and hcode are 3.
+
+
 
 ===bigunit.bin===
 The file contains the "list of commands" that describe the placement of the units on the fields.
@@ -41,3 +73,6 @@ There are 4 depos and 5 units available.
 The first two units (Bison and Hadrian) that share the same X coordinate (20) go to the first depo on the list (12,4)
 The next unit (with X coordinate) 21 goes to the next next depo (6,7)  and so on. 
 It's allowed for the number of depos to be higher than the number of "unique X-coordinate" of the stored units
+
+
+The list of commands ends with 0xFF
