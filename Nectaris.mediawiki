@@ -22,5 +22,21 @@ Here's an example:
  13,5,11,Hadrian,32
  SideAllow 1
  15,5,41,Depot2,21
-Killroy (heavy infantry) and Hadrian (artillrey) are stored in a Depot
+Killroy (heavy infantry) and Hadrian (artillery) are stored in a Depot.
 
+The X and Y-coordinate should not be treated an actual position of the unit on the map. X-coordinate is used to differentiate between different depos, in case multiple depos are available on the map.
+
+Example:
+ 20,4,6,Bison,32
+ 20,4,11,Hadrian,32
+ 21,7,15,Seeker,32
+ 22,10,6,Bison,32
+ 23,14,4,Grizzly,32
+ SideAllow 1
+ 12,4,41,Depot2,21
+ 6,7,41,Depot2,28
+ 3,10,40,Depot1,28
+ 3,14,42,Depot3,20
+There are 4 depos and 5 units available.
+The first two units (Bison and Hadrian) that share the same X coordinate (20) go to the first depo on the list (12,4)
+The next unit (with X coordinate) 21 goes to the next next depo (6,7) 
