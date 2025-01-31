@@ -52,39 +52,37 @@ After applying the adjustment the codes are as this:
 The file contains the "list of commands" that describe the placement of the units on the fields.
 
 Each list starts with a unit description. For each entry 1 byte is used.
- x, y, type of unit, side
-The unit description ends with the byte 0x07
+ x, y, type of unit, side, experience+health
 
 Example:
-07 08 12 00 07 03 0A 12 00 07
+07 08 12 00 07|03 0A 12 00 87
 
 Unit at 
-  x = 7, y = 8, type = 18 (bison tank), side =0  (1st player).
-Then a separator 0x07 and the next unit
-  x = 3, y = 10, type = 18 (bison tank), side = 0 (1st player
+  x = 7, y = 8, type = 18 (bison tank), side =0  (1st player), experience=0, health = 8 (7+1)
+  x = 3, y = 10, type = 18 (bison tank), side = 0 (1st player, experience=8, health = 8 (7+1)
 
 The unit stored at depos have the side 32 (0x20) assigned to them.
 Here's an example:
- 10,2,18,Charlie,1
- 13,5,19,Killroy,32
- 13,5,11,Hadrian,32
+ 10,2,18,Charlie,1,0,8
+ 13,5,19,Killroy,32,0,8
+ 13,5,11,Hadrian,32,0,8
  SideAllow 1
- 15,5,41,Depot2,21
+ 15,5,41,Depot2,21,0,8
 Killroy (heavy infantry) and Hadrian (artillery) are stored in a Depot.
 
 The X and Y-coordinate should not be treated an actual position of the unit on the map. X-coordinate is used to differentiate between different depos, in case multiple depos are available on the map.
 
 Example:
- 20,4,6,Bison,32
- 20,4,11,Hadrian,32
- 21,7,15,Seeker,32
- 22,10,6,Bison,32
- 23,14,4,Grizzly,32
+ 20,4,6,Bison,32,0,8
+ 20,4,11,Hadrian,32,0,8
+ 21,7,15,Seeker,32,0,8
+ 22,10,6,Bison,32,0,8
+ 23,14,4,Grizzly,32,0,8
  SideAllow 1
- 12,4,41,Depot2,21
- 6,7,41,Depot2,28
- 3,10,40,Depot1,28
- 3,14,42,Depot3,20
+ 12,4,41,Depot2,21,0,8
+ 6,7,41,Depot2,28,0,8
+ 3,10,40,Depot1,28,0,8
+ 3,14,42,Depot3,20,0,8
 There are 4 depos and 5 units available.
 The first two units (Bison and Hadrian) that share the same X coordinate (20) go to the first depo on the list (12,4)
 The next unit (with X coordinate) 21 goes to the next next depo (6,7)  and so on. 
